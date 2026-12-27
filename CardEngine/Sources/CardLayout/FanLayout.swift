@@ -1,4 +1,8 @@
+#if canImport(WASILibc)
+import WASILibc // Foundation would make the web preview's download much larger.
+#else
 import Foundation
+#endif
 
 /// Places cards in a slightly curved, overlapping row, the way cards are held.
 ///
