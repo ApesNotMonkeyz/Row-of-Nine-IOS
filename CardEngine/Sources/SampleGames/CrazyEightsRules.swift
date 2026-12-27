@@ -73,14 +73,14 @@ public struct CrazyEightsRules: GameRules {
 
     public func legalActions(for player: PlayerID, in state: State) -> [Action] {
         guard player == state.turns.current else { return [] }
-        let plays = state.table.cards(in: Self.held(player)).flatMap { plays(for: $0.card, in: state) }
+        let plays = state.table.cards(in: Self.held(player)).flatMap { waysToPlay($0.card, in: state) }
         let mayDraw = state.details.drawnThisTurn < 3 && canDraw(in: state)
         if mayDraw { return plays + [.draw] }
         // Someone who has drawn three cards may keep a playable card back.
         return plays.isEmpty || state.details.drawnThisTurn == 3 ? plays + [.pass] : plays
     }
 
-    private func plays(for card: Card, in state: State) -> [Action] {
+    private func waysToPlay(_ card: Card, in state: State) -> [Action] {
         if Self.isEight(card) { return Suit.allCases.map { .play(card.id, suit: $0) } }
         guard case .standard(let rank, let suit) = card.face,
               case .standard(let topRank, let topSuit) = state.table.cards(in: Self.discard).last?.card.face

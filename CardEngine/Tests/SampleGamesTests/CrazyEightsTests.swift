@@ -13,7 +13,7 @@ struct CrazyEightsTests {
         held: [[CardFace]],
         stock: [CardFace] = []
     ) throws -> CrazyEightsRules.State {
-        let cards = (discard + held.joined() + stock).enumerated().map { Card(id: $0.offset, face: $0.element) }
+        let cards = (discard + held.flatMap { $0 } + stock).enumerated().map { Card(id: $0.offset, face: $0.element) }
         var table = try CardTable(
             zones: CrazyEightsRules.zones(for: players),
             cards: cards,
