@@ -1,3 +1,4 @@
+import CardBots
 import CardEngine
 import Foundation
 import Testing
