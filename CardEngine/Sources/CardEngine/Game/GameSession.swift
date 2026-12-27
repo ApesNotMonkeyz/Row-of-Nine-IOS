@@ -128,14 +128,7 @@ public struct GameSession<Rules: GameRules>: Sendable {
         using generator: inout LoggedGenerator
     ) throws -> Rules.State {
         let setup = try rules.setUpRound(round, scores: scores, using: &generator)
-        return GameState(
-            table: setup.table,
-            turns: setup.turns,
-            details: setup.details,
-            round: round,
-            phase: .playing,
-            scores: scores
-        )
+        return GameState(setup, round: round, scores: scores)
     }
 
     /// The position the steps lead to, or `nil` if they no longer fit the rules.
